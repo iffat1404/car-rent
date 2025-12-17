@@ -1,226 +1,179 @@
-// //api/bookings
-
-// const express = require('express');
-// const router = express.Router();
-// const db = require('../db');
-// const { ObjectId } = require('mongodb');
-// const Booking = require('../models/Booking');
-
-// router.post('/', async (req, res) => {
-//     const { listing_id, user_id, car_id, booking_start_date, booking_end_date, total_price, paid_price, booking_status, payment_status, transaction_id } = req.body;
-
-//     // Validate the required fields
-//     if (!listing_id || !user_id || !car_id || !booking_start_date || !booking_end_date || !total_price || !paid_price || !booking_status || !payment_status || !transaction_id) {
-//         return res.status(400).json({
-//             message: "Missing required fields: listing_id, user_id, car_id,booking_start_date, booking_end_date, total_price, paid_price, transaction_id"
-//         });
-//     }
-
-//     try {
-//         // Create a new booking without explicitly setting booking_id (it will auto-increment)
-//         const newBooking = new Booking({
-//             listing_id,
-//             user_id,
-//             car_id,
-//             booking_start_date,
-//             booking_end_date,
-//             total_price,
-//             paid_price,
-//             transaction_id,
-//             booking_status: 'pending',  // Default value
-//             payment_status: 'pending'   // Default value
-//         });
-
-//         // Save the new booking
-//         const result = await newBooking.save();
-//         res.status(201).json(result);  // Send the created booking as the response
-//     } catch (err) {
-//         res.status(500).json({ message: err.message });
-//     }
-// });
-
-
-// router.get('/', async (req, res) => {
-//     try {
-//         // Fetch all bookings using Mongoose's `find()` method
-//         const bookings = await Booking.find();
-//         res.json(bookings);  // Return the fetched bookings as JSON
-//     } catch (err) {
-//         res.status(500).json({ message: err.message });
-//     }
-// });
-
-// // Get a booking by ID
-// router.get('/:id', async (req, res) => {
-//     try {
-//         // Find a booking by ID using Mongoose's `findById()` method
-//         const booking = await Booking.findOne({ booking_id: req.params.id });
-        
-//         // If booking not found, return 404
-//         if (!booking) return res.status(404).json({ message: "Booking not found" });
-        
-//         // Return the found booking as JSON
-//         res.json(booking);
-//     } catch (err) {
-//         res.status(500).json({ message: err.message });
-//     }
-// });
-// // Update a booking by ID
-
-// // Update a booking by booking_id (not by _id)
-// router.put('/:id', async (req, res) => {
-//     try {
-//         // Find a booking by booking_id (numeric) instead of Mongo's _id
-//         const updatedBooking = await Booking.findOneAndUpdate(
-//             { booking_id: req.params.id },  // Use booking_id for query
-//             { $set: req.body },  // Update fields
-//             { new: true }  // Return the updated document
-//         );
-
-//         if (!updatedBooking) {
-//             return res.status(404).json({ message: "Booking not found" });
-//         }
-
-//         res.json(updatedBooking);
-//     } catch (err) {
-//         res.status(500).json({ message: err.message });
-//     }
-// });
-
-// // Delete a booking by booking_id (not by _id)
-// router.delete('/:id', async (req, res) => {
-//     try {
-//         // Find and delete the booking by booking_id (numeric)
-//         const deletedBooking = await Booking.findOneAndDelete({ booking_id: req.params.id });
-
-//         if (!deletedBooking) {
-//             return res.status(404).json({ message: "Booking not found" });
-//         }
-
-//         res.json({ message: "Booking deleted successfully" });
-//     } catch (err) {
-//         res.status(500).json({ message: err.message });
-//     }
-// });
-
-// module.exports = router;
-
-
-const express = require('express');
+// api/booking.js
+const express = require("express");
 const router = express.Router();
-const Booking = require('../models/Booking');
-const db = require('../db');
-const { ObjectId } = require('mongodb');
 
-// Create a new booking
-router.post('/', async (req, res) => {
-    const { listing_id, user_id, car_id, booking_start_date, booking_end_date, total_price, paid_price, booking_status, payment_status, transaction_id } = req.body;
+const Booking = require("../models/Booking");
+const Users = require("../models/Users");
+const CarListing = require("../models/CarListing");
 
-    // Validate the required fields
-    if (!listing_id || !user_id || !car_id || !booking_start_date || !booking_end_date || !total_price || !paid_price || !booking_status || !payment_status || !transaction_id) {
-        return res.status(400).json({
-            message: "Missing required fields: listing_id, user_id, car_id, booking_start_date, booking_end_date, total_price, paid_price, transaction_id"
+// ===============================
+// CREATE BOOKING (CHECKOUT)
+// ===============================
+router.post("/checkout", async (req, res) => {
+  try {
+    console.log("BOOKING API HIT");
+    console.log("BODY:", req.body);
+
+    const {
+      userId,
+      carListingId,
+      bookingType,          // "hours" | "days"
+      startDate,
+      endDate,
+      totalHours,
+      pickupLocation,
+      dropLocation,
+      basePrice,
+      bookingFee,
+      totalAmount,
+      paymentMethod
+    } = req.body;
+
+    // ===============================
+    // BASIC VALIDATION
+    // ===============================
+    if (!userId || !carListingId || !bookingType) {
+      return res.status(400).json({ message: "Missing required fields" });
+    }
+
+    if (!pickupLocation || !dropLocation) {
+      return res.status(400).json({ message: "Pickup and drop location required" });
+    }
+
+    if (!paymentMethod) {
+      return res.status(400).json({ message: "Payment method required" });
+    }
+
+    // ===============================
+    // USER CHECK
+    // ===============================
+    const user = await Users.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // ===============================
+    // CAR CHECK (USING listing_id)
+    // ===============================
+    const car = await CarListing.findOne({ listing_id: carListingId });
+    if (!car) {
+      return res.status(404).json({ message: "Car not found" });
+    }
+
+    if (car.listing_status !== "active") {
+      return res.status(400).json({ message: "Car not available" });
+    }
+
+    // ===============================
+    // DATE / HOUR VALIDATION
+    // ===============================
+    let rentalData = {
+      pickupLocation,
+      dropLocation
+    };
+
+    if (bookingType === "days") {
+      if (!startDate || !endDate) {
+        return res.status(400).json({ message: "Start and end date required" });
+      }
+
+      const s = new Date(startDate);
+      const e = new Date(endDate);
+
+      if (isNaN(s.getTime()) || isNaN(e.getTime())) {
+        return res.status(400).json({ message: "Invalid booking dates" });
+      }
+
+      const totalDays = Math.ceil((e - s) / (1000 * 60 * 60 * 24));
+      if (totalDays <= 0) {
+        return res.status(400).json({ message: "Invalid booking dates" });
+      }
+
+      rentalData.startDate = s;
+      rentalData.endDate = e;
+      rentalData.totalDays = totalDays;
+    }
+
+    if (bookingType === "hours") {
+      if (!totalHours || totalHours <= 0) {
+        return res.status(400).json({ message: "Total hours required" });
+      }
+
+      rentalData.totalHours = totalHours;
+    }
+
+    // ===============================
+    // APPOINTMENT CONFLICT CHECKS
+    // ===============================
+
+    // 🔴 DAY BOOKING CONFLICT
+    if (bookingType === "days") {
+      const conflict = await Booking.findOne({
+        carListingId: carListingId,
+        bookingType: "days",
+        bookingStatus: { $in: ["pending", "confirmed"] },
+        "rental.startDate": { $lte: rentalData.endDate },
+        "rental.endDate": { $gte: rentalData.startDate }
+      });
+
+      if (conflict) {
+        return res.status(409).json({
+          message: "Car is already booked for the selected dates"
         });
+      }
     }
 
-    try {
-        const newBooking = new Booking({
-            listing_id,
-            user_id,
-            car_id,
-            booking_start_date,
-            booking_end_date,
-            total_price,
-            paid_price,
-            transaction_id,
-            booking_status: 'pending',
-            payment_status: 'pending'
+    // 🔴 HOUR BOOKING CONFLICT (simple & safe)
+    if (bookingType === "hours") {
+      const conflict = await Booking.findOne({
+        carListingId: carListingId,
+        bookingType: "hours",
+        bookingStatus: { $in: ["pending", "confirmed"] }
+      });
+
+      if (conflict) {
+        return res.status(409).json({
+          message: "Car already has an active hourly booking"
         });
-
-        const result = await newBooking.save();
-        res.status(201).json(result);
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
-
-router.get('/', async (req, res) => {
-    try {
-        // Fetch all bookings using Mongoose's `find()` method
-        const bookings = await Booking.find();
-        res.json(bookings);  // Return the fetched bookings as JSON
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
-
-// Fetch bookings for a specific user
-router.get('/uid/', async (req, res) => {
-    const { user_id } = req.query; // Get `user_id` from query parameters
-
-    if (!user_id) {
-        return res.status(400).json({ message: "Missing required query parameter: user_id" });
+      }
     }
 
-    try {
-        // Fetch bookings for the specific user
-        const bookings = await Booking.find({ user_id });
+    // ===============================
+    // CREATE BOOKING
+    // ===============================
+    const booking = await Booking.create({
+      booking_id: `BOOK_${Date.now()}`,
 
-        if (!bookings.length) {
-            return res.status(404).json({ message: "No bookings found for the specified user" });
-        }
+      userId: userId,
+      carListingId: carListingId,
 
-        res.json(bookings);
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
+      bookingType: bookingType,
 
-// Fetch a booking by booking_id
-router.get('/:id', async (req, res) => {
-    try {
-        const booking = await Booking.findOne({ booking_id: req.params.id });
+      rental: rentalData,
 
-        if (!booking) return res.status(404).json({ message: "Booking not found" });
+      pricing: {
+        basePrice: basePrice,
+        bookingFee: bookingFee,
+        totalAmount: totalAmount
+      },
 
-        res.json(booking);
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
+      payment: {
+        paymentMethod: paymentMethod,
+        paymentStatus: "pending"
+      },
 
-// Update a booking by booking_id
-router.put('/:id', async (req, res) => {
-    try {
-        const updatedBooking = await Booking.findOneAndUpdate(
-            { booking_id: req.params.id },
-            { $set: req.body },
-            { new: true }
-        );
+      bookingStatus: "pending"
+    });
 
-        if (!updatedBooking) {
-            return res.status(404).json({ message: "Booking not found" });
-        }
+    return res.status(201).json({
+      message: "Booking created successfully",
+      booking
+    });
 
-        res.json(updatedBooking);
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
-});
-
-// Delete a booking by booking_id
-router.delete('/:id', async (req, res) => {
-    try {
-        const deletedBooking = await Booking.findOneAndDelete({ booking_id: req.params.id });
-
-        if (!deletedBooking) {
-            return res.status(404).json({ message: "Booking not found" });
-        }
-
-        res.json({ message: "Booking deleted successfully" });
-    } catch (err) {
-        res.status(500).json({ message: err.message });
-    }
+  } catch (error) {
+    console.error("BOOKING ERROR:", error);
+    return res.status(500).json({ message: "Internal server error" });
+  }
 });
 
 module.exports = router;

@@ -104,7 +104,7 @@ useEffect(() => {
         year: car.year || new Date().getFullYear(),
         price: parsePrice(car.price),
         mileage: car.mileage || 0,
-        carType: car.carType || 'Unknown',
+        carType: car.model || 'Unknown',
         image: car.images?.[0]?.url || '',
         RentSell: car.RentSell || 'Sell',
         transmission: car.transmission || 'Unknown',

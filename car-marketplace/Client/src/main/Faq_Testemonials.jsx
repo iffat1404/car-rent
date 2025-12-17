@@ -5,16 +5,16 @@ function Faq_Testimonials() {
     const [expandedIndex, setExpandedIndex] = useState(null);
     const faqs = [
        
-{ q: "Can I rent a car?", 
+{ q: "Can I rent a bike?", 
   a: "Yes! We offer flexible rental options including hourly, daily, weekly, and monthly plans. Browse available cars and choose a plan that suits your needs." 
 },
 
-{ q: "How do I book a rental car?", 
+{ q: "How do I book a rental bike?", 
   a: "Simply select a vehicle, choose your rental duration, complete verification, and confirm your booking. You can manage or extend your rental anytime from your dashboard." 
 },
 
 { q: "Is there insurance included?", 
-  a: "Yes, all rental cars come with basic insurance coverage. Additional protection plans may also be available during checkout." 
+  a: "Yes, all rental bikes come with basic insurance coverage. Additional protection plans may also be available during checkout." 
 },
 
 { q: "Can I take a test drive before renting?", 
@@ -32,9 +32,9 @@ function Faq_Testimonials() {
     };
 
     const testimonials = [
-        { name: "John D.", text: "Great experience! Found my dream car at an affordable price." },
+        { name: "John D.", text: "Great experience! Found my dream bike at an affordable price." },
         { name: "Sarah M.", text: "The rental process was smooth and hassle-free. Highly recommend!" },
-        { name: "Mike T.", text: "Sold my car quickly and got a fair price. Excellent service!" },
+        { name: "Mike T.", text: "Sold my bike quickly and got a fair price. Excellent service!" },
         { name: "Emily R.", text: "The customer service was outstanding. They really went above and beyond." },
         { name: "David L.", text: "I was impressed by the wide selection of vehicles. Found exactly what I needed." },
     ]

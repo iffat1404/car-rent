@@ -1,58 +1,135 @@
-//models/booking
+const mongoose = require("mongoose");
 
-const mongoose = require('mongoose');
-const AutoIncrement = require('mongoose-sequence')(mongoose);  // Import mongoose-sequence
-
-const bookingSchema = new mongoose.Schema({
-    listing_id: {
-        type: Number,
-        required: true
-    },
-    user_id: {
-        type: String,
-        required: false
-    },
-    car_id: {
-        type: Number,
-        required: true
-    },
-    booking_start_date: {
-        type: Date,
-        required: true
-    },
-    booking_end_date: {
-        type: Date,
-        required: true
-    },
-    total_price: {
-        type: mongoose.Types.Decimal128,
-        required: true
-    },
-    paid_price: {
-        type: mongoose.Types.Decimal128,
-        required: true
-    },
-    booking_status: {
-        type: String,
-        enum: ['pending', 'confirmed', 'canceled', 'completed'],
-        default: 'pending'
-    },
-    payment_status: {
-        type: String,
-        enum: ['pending', 'paid', 'failed'],
-        default: 'pending'
-    },
+const bookingSchema = new mongoose.Schema(
+  {
+    // =========================
+    // BOOKING IDENTIFIER
+    // =========================
     booking_id: {
-        type: Number,
-        unique: true // Ensure the auto-generated booking_id is unique
+      type: String,
+      required: true,
+      unique: true
     },
-    transaction_id: {
+
+    // =========================
+    // USER REFERENCE
+    // =========================
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Users",
+      required: true
+    },
+
+    // =========================
+    // CAR (using listing_id)
+    // =========================
+    carListingId: {
+      type: Number,
+      required: true
+    },
+
+    // =========================
+    // BOOKING TYPE
+    // =========================
+    bookingType: {
+      type: String,
+      enum: ["hours", "days"],
+      required: true
+    },
+
+    // =========================
+    // RENTAL DETAILS
+    // =========================
+    rental: {
+      // For day bookings
+      startDate: {
+        type: Date,
+        required: function () {
+          return this.bookingType === "days";
+        }
+      },
+      endDate: {
+        type: Date,
+        required: function () {
+          return this.bookingType === "days";
+        }
+      },
+      totalDays: {
+        type: Number,
+        required: function () {
+          return this.bookingType === "days";
+        }
+      },
+
+      // For hour bookings
+      totalHours: {
+        type: Number,
+        required: function () {
+          return this.bookingType === "hours";
+        }
+      },
+
+      pickupLocation: {
         type: String,
-        unique: true // Ensure the auto-generated booking_id is unique
+        required: true
+      },
+      dropLocation: {
+        type: String,
+        required: true
+      }
+    },
+
+    // =========================
+    // PRICING SNAPSHOT
+    // =========================
+    pricing: {
+      basePrice: {
+        type: Number,
+        required: true
+      },
+      bookingFee: {
+        type: Number,
+        required: true
+      },
+      totalAmount: {
+        type: Number,
+        required: true
+      }
+    },
+
+    // =========================
+    // PAYMENT DETAILS
+    // =========================
+    payment: {
+      paymentMethod: {
+        type: String,
+        enum: ["card", "upi", "cod"],
+        required: true
+      },
+      paymentStatus: {
+        type: String,
+        enum: ["pending", "paid", "failed"],
+        default: "pending"
+      },
+
+      // 🔥 OPTIONAL transaction id (future-safe)
+      transaction_id: {
+        type: String,
+        unique: true,
+        sparse: true   // VERY IMPORTANT
+      }
+    },
+
+    // =========================
+    // BOOKING STATUS
+    // =========================
+    bookingStatus: {
+      type: String,
+      enum: ["pending", "confirmed", "cancelled", "completed"],
+      default: "pending"
     }
-});
+  },
+  { timestamps: true }
+);
 
-// Apply the auto-increment plugin to `booking_id` field
-bookingSchema.plugin(AutoIncrement, { inc_field: 'booking_id' });
-
-module.exports = mongoose.model('Booking', bookingSchema);
+module.exports = mongoose.model("Booking", bookingSchema);

@@ -10,7 +10,7 @@ function AboutUs() {
             Rent the Right Ride — Fast, Flexible, and Trusted
           </h1>
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
-            CarConnect is India’s rental-first vehicle platform — designed for anyone who wants a convenient,
+            MotorConnect is India’s rental-first vehicle platform — designed for anyone who wants a convenient,
             affordable and fully supported car rental experience (daily, weekly, monthly or corporate fleets).
           </p>
           <div className="pt-4">
@@ -24,7 +24,7 @@ function AboutUs() {
             <h2 className="text-2xl md:text-3xl font-semibold text-gray-900 dark:text-white">Rental-first, built for you</h2>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
               We focus only on rentals — no listings for sale. Whether you need a car for a day, a month,
-              or a long-term business contract, CarConnect provides certified vehicles, transparent pricing,
+              or a long-term business contract, MotorConnect provides certified vehicles, transparent pricing,
               flexible plans and end-to-end support so you can hit the road worry-free.
             </p>
 
@@ -139,7 +139,7 @@ function AboutUs() {
 
         {/* Why Rent With Us */}
         <section className="max-w-6xl mx-auto bg-gray-50 dark:bg-gray-800 rounded-3xl p-10">
-          <h2 className="text-3xl font-semibold text-center text-gray-900 dark:text-white">Why Rent With CarConnect</h2>
+          <h2 className="text-3xl font-semibold text-center text-gray-900 dark:text-white">Why Rent With MotorConnect</h2>
 
           <div className="grid md:grid-cols-3 gap-8 mt-8">
             <div className="text-center p-6">

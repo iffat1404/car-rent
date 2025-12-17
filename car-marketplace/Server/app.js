@@ -25,6 +25,8 @@ app.use(require('./api/change-password'));
 app.use(require('./api/update-profile'));
 // app.use(require('./api/carListing'));
 app.use('/api/listings', listingsRouter);
+console.log("Booking routes loaded");
+
 app.use('/api/booking', bookingRoutes);
    
 

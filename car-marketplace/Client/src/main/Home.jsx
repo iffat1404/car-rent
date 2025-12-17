@@ -17,15 +17,15 @@ export default function Home() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-20 lg:py-32">
             <div className="flex flex-col items-center space-y-6 text-center">
               <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
-                Rent Your Dream Car
+                Rent Your Dream Bike
               </h1>
               <p className="max-w-2xl mx-auto text-xl sm:text-2xl text-gray-200 leading-relaxed">
-                Affordable Rides, Just a Click Away. Rent Cars with Ease.
+                Affordable Rides, Just a Click Away. Rent Bike with Ease.
               </p>
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 mt-8">
                 <Link to="/CarExplore">
                   <button className="px-8 py-4 rounded-full bg-white text-black text-lg font-semibold transition duration-300 ease-in-out transform hover:scale-105 hover:shadow-lg">
-                    Browse Cars
+                    Browse Bikes
                   </button>
                 </Link>
                 <Link to="../AboutUs">
@@ -54,9 +54,9 @@ export default function Home() {
             <h2 className="text-4xl sm:text-5xl font-bold text-center mb-16 text-gray-900 dark:text-white" id="services">Our Services</h2>
             <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
               {[
-                { title: "Buy", description: "Find your perfect car from our wide selection of quality vehicles." },
+                { title: "Buy", description: "Find your perfect bike from our wide selection of quality vehicles." },
                 { title: "Rent", description: "Flexible rental options for any duration, from a day to months." },
-                { title: "Sell", description: "Get the best value for your car with our hassle-free selling process." }
+                { title: "Sell", description: "Get the best value for your bike with our hassle-free selling process." }
               ].map((service, index) => (
                 <div key={index} className="bg-gray-50 dark:bg-gray-700 p-8 rounded-2xl shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
                   <h3 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">{service.title}</h3>
@@ -72,8 +72,8 @@ export default function Home() {
             <h2 className="text-4xl sm:text-5xl font-bold text-center mb-16 text-gray-900 dark:text-white">How It Works</h2>
             <div className="grid gap-10 md:grid-cols-3">
               {[
-                { title: "Browse", description: "Explore our wide selection of cars" },
-                { title: "Choose", description: "Select the perfect car for your needs" },
+                { title: "Browse", description: "Explore our wide selection of bikes" },
+                { title: "Choose", description: "Select the perfect bike for your needs" },
                 { title: "Drive", description: "Enjoy your new ride with confidence" },
               ].map((step, i) => (
                 <div key={i} className="flex flex-col items-center text-center">
@@ -116,12 +116,12 @@ export default function Home() {
             <h2 className="text-4xl sm:text-5xl font-bold text-center mb-16 text-gray-900 dark:text-white">Market Insights</h2>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {[
-                { title: "Average Car Age", value: "6.5 years" },
+                { title: "Average Bike Age", value: "6.5 years" },
                 { title: "Most Popular Brand", value: "Toyota" },
                 { title: "Avg. Rental Duration", value: "4 days" },
-                { title: "Electric Car Sales", value: "+25% YoY" },
-                { title: "Used Car Market Size", value: "$828 Billion" },
-                { title: "Online Car Sales", value: "12% of Total" },
+                { title: "Electric Bike Sales", value: "+25% YoY" },
+                { title: "Used Bike Market Size", value: "$828 Billion" },
+                { title: "Online Bike Sales", value: "12% of Total" },
               ].map((stat, i) => (
                 <div key={i} className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
                   <h3 className="font-bold text-xl mb-4 text-gray-900 dark:text-white">{stat.title}</h3>

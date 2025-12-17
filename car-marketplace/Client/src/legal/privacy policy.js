@@ -18,7 +18,7 @@ export default function PrivacyPolicy({ isOpen, onClose }) {
 
               <h4 className="text-lg font-semibold mt-4">1. Introduction</h4>
               <p>
-                At ©CarConnect, we prioritize your privacy and are committed to protecting your personal data. This Privacy Policy explains what information we collect, how we use it, and your rights regarding your personal information when you use our services, including purchasing, selling, or renting vehicles through our platform.
+                At ©MotorConnect, we prioritize your privacy and are committed to protecting your personal data. This Privacy Policy explains what information we collect, how we use it, and your rights regarding your personal information when you use our services, including purchasing, selling, or renting vehicles through our platform.
               </p>
 
               <h4 className="text-lg font-semibold mt-4">2. Information We Collect</h4>
@@ -62,7 +62,7 @@ export default function PrivacyPolicy({ isOpen, onClose }) {
               <p>We may update this Privacy Policy periodically. We will notify you of any significant changes by posting the new policy on our website.</p>
 
               <h4 className="text-lg font-semibold mt-4">9. Contact Us</h4>
-              <p>For any questions regarding this Privacy Policy, please contact us at <a href="mailto:contact@carconnect.com"  className="text-black font-semibold hover:underline">contact@carconnect.com</a>.</p>
+              <p>For any questions regarding this Privacy Policy, please contact us at <a href="mailto:contact@MotorConnect.com"  className="text-black font-semibold hover:underline">contact@MotorConnect.com</a>.</p>
             </div>
           </div>
         </div>

@@ -19,12 +19,12 @@ export default function TermsAndConditions({ isOpen, onClose }) {
 
               <h4 className="text-lg font-semibold mt-4">1. Acceptance of Terms</h4>
               <p>
-                By using ©CarConnect, you agree to these Terms & Conditions. If you do not agree, you should not use our services.
+                By using ©MotorConnect, you agree to these Terms & Conditions. If you do not agree, you should not use our services.
               </p>
 
               <h4 className="text-lg font-semibold mt-4">2. Services Provided</h4>
               <p>
-                CarConnect provides a platform for buying, selling, and renting second-hand vehicles. We act as an intermediary, connecting buyers, sellers, and renters. The specific terms of transactions are between users.
+                MotorConnect provides a platform for buying, selling, and renting second-hand vehicles. We act as an intermediary, connecting buyers, sellers, and renters. The specific terms of transactions are between users.
               </p>
 
               <h4 className="text-lg font-semibold mt-4">3. User Responsibilities</h4>
@@ -71,7 +71,7 @@ export default function TermsAndConditions({ isOpen, onClose }) {
 
               <h4 className="text-lg font-semibold mt-4">11. Contact Us</h4>
               <p>
-                If you have questions about these Terms & Conditions, please reach out to us at <a href="mailto:contact@carconnect.com"  className="text-black font-semibold hover:underline">contact@carconnect.com</a>.
+                If you have questions about these Terms & Conditions, please reach out to us at <a href="mailto:contact@MotorConnect.com"  className="text-black font-semibold hover:underline">contact@MotorConnect.com</a>.
               </p>
             </div>
       </div>
